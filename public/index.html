@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visit Wrap-up MVP</title>
+<meta name="claude:search" content="A clickable concept demo called Visit Wrap-up: five phone screens for the end of a home cleaning visit. The customer sees a summary of the work on the pay screen, can flag anything missed or extra and get an AI check, pays in a simulated step, and can choose a reminder with the same or a different pro. A product case-study prototype in a clean white and purple app style.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f4,#1b1b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);font:16px/1.45 Inter,Arial,Helvetica,sans-serif;color:#111;display:flex;flex-direction:column;align-items:center;height:100vh;height:100dvh}
+.note.b{display:none}
+.note{max-width:420px;width:100%;padding:10px 16px;font-size:13px;color:light-dark(#555,#bbb);text-align:center}
+.note a{color:light-dark(#6e42e5,#b9a3ff)}
+.phone{width:100%;max-width:400px;flex:1;background:#fff;color:#111;position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:500px){body{padding:20px 0;height:auto;min-height:100vh}.phone{flex:none;border:10px solid #1f1f1f;border-radius:40px;height:800px}.note.b{display:block}}
+.top{display:flex;align-items:center;gap:8px;padding:30px 16px 10px;border-bottom:1px solid #eee;font-weight:700;font-size:18px;position:relative}
+.top button{background:none;border:0;font-size:24px;padding:0 6px 0 0;cursor:pointer;color:#111;min-height:44px}
+.cpt{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:#6e42e5;color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px;padding:2px 10px;border-radius:10px}
+.body{flex:1;overflow:auto;padding:14px 16px}
+.foot{padding:12px 16px 8px;display:grid;gap:8px}
+.ft{font-size:11px;color:#777;text-align:center;padding:0 16px 10px}
+.btn{min-height:48px;border-radius:12px;border:2px solid #6e42e5;background:#6e42e5;color:#fff;font:700 16px Inter,Arial,sans-serif;cursor:pointer;width:100%}
+.btn.o{background:#fff;color:#6e42e5}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.row:focus-visible,.chip:focus-visible{outline:3px solid #1d4f86;outline-offset:2px}
+.ai{display:inline-block;background:#c05621;color:#fff;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:2px}
+.wr{background:#f3effe;border-radius:14px;padding:14px}
+.wr h3{margin:0 0 8px;font-size:18px}
+.wr p{margin:3px 0}
+.g{color:#666;font-size:13px}
+.inset{border:1.5px dashed #888;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:14px;font-weight:700}
+.inset .k{color:#1a7f37}
+.done{display:flex;align-items:center;gap:10px;font-weight:700;margin:14px 0 8px}
+.tick{width:24px;height:24px;border-radius:50%;background:#1a7f37;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;border:1.5px solid #ddd;border-radius:10px;padding:0 14px;background:#fff;color:#6e42e5;font:700 15px Inter,Arial,sans-serif;cursor:pointer}
+.bill{margin-top:14px;font-size:15px}
+.bill div{display:flex;justify-content:space-between;padding:4px 0}
+.bill .t{border-top:1px solid #ddd;margin-top:6px;padding-top:8px;font-weight:700}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;z-index:6;padding:12px 16px 10px;max-height:85%;overflow:auto}
+.grab{width:44px;height:5px;background:#ccc;border-radius:3px;margin:0 auto 12px}
+.sheet h3{margin:0 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:40px;border:1.5px solid #bbb;border-radius:20px;padding:0 14px;background:#fff;font:14px Inter,Arial,sans-serif;color:#111;cursor:pointer}
+.chip.on{border-color:#6e42e5;background:#f3effe;color:#6e42e5;font-weight:700}
+textarea{width:100%;font:16px Inter,Arial,sans-serif;border:1.5px solid #ccc;border-radius:10px;padding:10px;min-height:60px;resize:none;color:#111;background:#fff}
+.card{border-radius:12px;padding:12px;margin-bottom:10px;border:2px solid #6e42e5;background:#f3effe;font-size:14px}
+.card.missed{border-color:#c05621;background:#fff4e5}
+.card.not_sure{border-color:#888;background:#f5f5f5}
+.card b{font-size:15px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;margin-left:6px;border:1px solid currentColor}
+.tag.missed{color:#c05621}.tag.add_on,.tag.included{color:#6e42e5}.tag.not_sure{color:#555}
+.nb{background:#f5f5f5;border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
+.pill{display:inline-block;border:1.5px solid #6e42e5;background:#f3effe;color:#6e42e5;font-weight:700;border-radius:14px;padding:2px 10px;font-size:13px;margin:6px 0}
+.big{width:96px;height:96px;border-radius:50%;background:#1d4f86;color:#fff;font-size:52px;display:flex;align-items:center;justify-content:center;margin:70px auto 16px}
+.c{text-align:center}
+.rm{background:#f5f5f5;border-radius:14px;padding:14px;margin-top:10px}
+.pro{display:flex;gap:8px;margin-top:6px}
+.toast{position:absolute;left:16px;right:16px;bottom:120px;background:#111;color:#fff;border-radius:10px;padding:12px;font-size:14px;z-index:9;text-align:center}
+.load{color:#666;font-size:14px;padding:20px 0;text-align:center}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(40px)}}}
+</style></head><body>
+<div class="note" id="banner">Concept demo of the Visit Wrap-up MVP. Tap through it like a customer at the end of a home cleaning visit.</div>
+<div class="phone" id="app"></div>
+<div class="note b">Concept demo. Sample prices. No real payment or messages.</div>
+<script>
+{
+const LIVE_AI = false;
+const CLAUDE_URL = "https://claude.ai/artifact/5kuWXcLRWKpfgmXtTVY5nM";
+const INCLUDED = [
+ {chip:"Bathrooms", full:"Bathroom cleaning × 2", kw:["bathroom","toilet","washroom"]},
+ {chip:"Kitchen", full:"Kitchen slab, sink & tiles", kw:["kitchen","sink","slab","tiles"]},
+ {chip:"Fans", full:"Ceiling & fan dusting (4 fans)", kw:["fan","ceiling"]},
+ {chip:"Floors", full:"Room floor scrubbing", kw:["floor"]},
+ {chip:"Mirrors", full:"Doors, windows & mirrors", kw:["mirror","window","door"]}
+];
+const ADDON = {chip:"Balcony ₹400", title:"Balcony ₹400", full:"Balcony cleaning", price:400, line:"Balcony add-on, up to 50 sq ft", kw:["balcony"]};
+const BOOKED = 1499, TOTAL = BOOKED + ADDON.price;
+const inr = n => "₹" + n.toLocaleString("en-IN");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S = {scr:1, sheet:false, picked:new Set(), text:"", results:null, note:"", inset:null, pro:"Same pro", end:null, toast:"", busy:false};
+const app = document.getElementById("app");
+if (!LIVE_AI && CLAUDE_URL) document.getElementById("banner").innerHTML = 'Concept demo, rule-based check (live AI off). <a href="'+CLAUDE_URL+'">Open the version with live AI</a>.';
+
+function top(title, back){ return '<div class="top"><span class="cpt">CONCEPT</span>' + (back ? '<button id="back" aria-label="Back">‹</button>' : '') + esc(title) + '</div>'; }
+function shell(t, back, body, foot){ return top(t, back) + '<div class="body">' + body + '</div><div class="foot">' + (foot||'') + '</div><div class="ft">Concept demo · sample prices · no real payment or messages</div>'; }
+
+function rev(){ return S.inset ? '<div class="inset">' + esc(S.inset) + ': revisit request #RV-2481 <span class="k">✔</span><div class="g" style="font-weight:400">UC will confirm the slot</div></div>' : ''; }
+function pay(){
+ return shell("Payment", true,
+  '<div class="wr"><h3><span class="ai">AI</span>Today for your home</h3><p>✓ 2 bathrooms deep cleaned</p><p>✓ Kitchen slab, sink &amp; tiles</p><p>✓ 4 fans dusted</p><p class="g">Kitchen usually stays clean 3–5 weeks.</p></div>' +
+  rev() +
+  '<div class="done"><span class="tick">✔</span>All done</div>' +
+  '<button class="row" id="flag">Something missed or extra? <span>›</span></button>' +
+  '<div class="bill"><div><span>Booked service</span><span>' + inr(BOOKED) + '</span></div><div><span>Add-on: Balcony · rate card ✔</span><span>' + inr(ADDON.price) + '</span></div><div class="t"><span>Total</span><span>' + inr(TOTAL) + '</span></div></div>',
+  '<button class="btn" id="pay">Pay ' + inr(TOTAL) + '</button>');
+}
+function sheet(){
+ const chips = INCLUDED.map(i=>i.chip).concat([ADDON.chip]);
+ return '<div class="dim" id="dim"></div><div class="sheet" role="dialog" aria-label="What was missed or extra?"><div class="grab"></div><h3>What was missed or extra?</h3><div class="g">Pick from your booking, or type it.</div><div class="chips">' +
+  chips.map(c => '<button class="chip' + (S.picked.has(c)?' on':'') + '" data-c="' + esc(c) + '" aria-pressed="' + S.picked.has(c) + '">' + esc(c) + '</button>').join('') +
+  '</div><textarea id="txt" maxlength="200" placeholder="Or describe it (e.g. mirrors weren\'t cleaned)">' + esc(S.text) + '</textarea><div style="margin-top:12px"><button class="btn" id="check"' + ((S.picked.size||S.text.trim())?'':' disabled') + '>' + (S.busy?'Checking…':'Check my booking') + '</button></div></div>';
+}
+const TXT = {missed:"Included in your booking, but not done today.", add_on:"Charged as an extra · matches the rate card ✔ (" + ADDON.line + ")", included:"This is part of your booking, at no extra cost.", not_sure:"We couldn't match this to your booking or the rate card. Check with the pro or support."};
+const TAG = {missed:"Missed", add_on:"Add-on", included:"Included", not_sure:"Not sure"};
+function check(){
+ const r = S.results || [];
+ const needs = r.some(x => x.label==="missed" || x.label==="not_sure");
+ return shell("Your check", true,
+  r.map(x => '<div class="card ' + x.label + '"><span class="ai">AI</span><b>' + esc(x.title) + '</b><span class="tag ' + x.label + '">' + TAG[x.label] + '</span><div style="margin-top:4px">' + esc(TXT[x.label]) + '</div></div>').join('') +
+  (needs ? '<div class="g" style="color:#333">You can ask the pro to fix it now.</div><div class="nb"><b>Note to support</b><br><span class="pill">● Request a revisit</span><br>"' + esc(S.note) + '"</div>' : '') +
+  '<div class="g c">The price stays the same.</div>',
+  needs ? '<button class="btn o" id="fine">All fine, back to pay</button><button class="btn" id="send">Send to support</button>' : '<button class="btn" id="fine">All fine, back to pay</button>');
+}
+function success(){
+ return shell("Payment", true, '<div class="big">✓</div><div class="c" style="font-weight:700;font-size:20px">Payment successful</div><div class="c" style="font-weight:700;font-size:22px">' + inr(TOTAL) + '</div><div class="c g">Matches your wrap-up.</div>' + rev(), '<div class="c g">Moves on automatically</div>');
+}
+function remind(){
+ const d = new Date(); d.setDate(d.getDate() + 21);
+ const ds = d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+ if (S.end) return shell("All set", true, '<div style="color:#1d4f86;font-weight:700">✓ Paid ' + inr(TOTAL) + '</div>' + rev() + '<div class="rm" style="font-weight:700">' + (S.end==="yes" ? 'Reminder set for ' + ds + '.<div class="g" style="font-weight:400">Next visit with: ' + esc(S.pro) + '</div>' : 'All done. Thanks!') + '</div>', '<button class="btn o" id="again">Start again</button>');
+ return shell("All set", true, '<div style="color:#1d4f86;font-weight:700">✓ Paid ' + inr(TOTAL) + '</div>' + rev() + '<div class="rm"><span class="ai">AI</span><b>Your clean usually lasts 3–5 weeks.</b><br>Remind you?<div class="g">One reminder only. You can turn it off any time.</div><div style="font-weight:700;font-size:14px;margin-top:10px">Next visit with:</div><div class="pro">' +
+  ['Same pro','Different pro'].map(p => '<button class="chip' + (S.pro===p?' on':'') + '" data-p="' + p + '" aria-pressed="' + (S.pro===p) + '">' + p + (S.pro===p?' ✔':'') + '</button>').join('') + '</div></div>',
+  '<button class="btn o" id="no">Not now</button><button class="btn" id="yes">Yes, remind me</button>');
+}
+
+function fallback(chips, text){
+ const out = [];
+ chips.forEach(c => { if (c===ADDON.chip) out.push({title:ADDON.title,label:"add_on"}); else out.push({title:c,label:"missed"}); });
+ const t = text.trim().toLowerCase();
+ if (t) {
+  const inc = INCLUDED.find(i => i.kw.some(k => t.includes(k)));
+  const neg = /(not|n't|missed|skip|left|dirty|forgot|didn)/.test(t);
+  if (ADDON.kw.some(k => t.includes(k))) out.push({title:ADDON.title,label:"add_on"});
+  else if (inc && neg) out.push({title:inc.chip,label:"missed"});
+  else if (inc) out.push({title:inc.chip,label:"included"});
+  else out.push({title:text.trim().slice(0,30),label:"not_sure"});
+ }
+ return out;
+}
+function noteFor(items){
+ const m = items.filter(x => x.label==="missed").map(x => x.title), u = items.filter(x => x.label==="not_sure").map(x => x.title);
+ let n = "";
+ if (m.length) n += "These were in my booking but not done today: " + m.join(", ") + ". Please arrange a revisit.";
+ if (u.length) n += (n ? " " : "") + "Please also check this from today's visit: " + u.join(", ") + ".";
+ return n;
+}
+async function runCheck(){
+ const chips = [...S.picked], text = S.text;
+ let items = null, note = "";
+ if (LIVE_AI && window.claude && claude.use) {
+  try {
+   const sample = await Promise.race([claude.use("sample"), new Promise(r=>setTimeout(()=>r(null),4000))]);
+   if (sample) {
+    const prompt = 'You check a home-service visit before payment. Use ONLY these facts.\nIncluded items: ' + INCLUDED.map(i=>i.full + ' (chip: ' + i.chip + ')').join('; ') +
+     '\nAdd-on paid: ' + ADDON.full + ' ₹400, rate card line "' + ADDON.line + '" (chip: ' + ADDON.chip + ')\nCustomer flagged chips: ' + JSON.stringify(chips) + '\nCustomer typed: ' + JSON.stringify(text) +
+     '\nLabel each flagged thing: a flagged included chip, or typed text saying an included item was not done = "missed"; the add-on = "add_on"; typed text asking about something an included item covers = "included"; anything else = "not_sure". Never guess or invent prices. title = the chip name for a chip (exactly as given), or a 1-3 word name for typed text.\nnote: 1-2 polite sentences asking support to arrange a revisit for missed or not_sure items, or "" if none. No emojis.\nReply with JSON only: {"items":[{"title":string,"label":"missed"|"add_on"|"included"|"not_sure"}],"note":string}';
+    const v = await Promise.race([sample.json(prompt,{modelTier:"quick"}), new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),15000))]);
+    const ok = v && Array.isArray(v.items) && v.items.length && v.items.every(x => x && typeof x.title==="string" && TAG[x.label]);
+    if (ok) { items = v.items.map(x => ({title:x.title.slice(0,40), label:x.label})); note = typeof v.note==="string" ? v.note.slice(0,300) : ""; }
+   }
+  } catch(e) { items = null; }
+ }
+ if (!items) { items = fallback(chips, text); note = noteFor(items); }
+ if (!note) note = noteFor(items);
+ return {items, note};
+}
+
+function render(){
+ let h = S.scr===1 ? pay() + (S.sheet ? sheet() : '') : S.scr===3 ? check() : S.scr===4 ? success() : remind();
+ if (S.toast) h += '<div class="toast" role="status">' + esc(S.toast) + '</div>';
+ app.innerHTML = h;
+}
+function reset(){ Object.assign(S,{scr:1,sheet:false,picked:new Set(),text:"",results:null,note:"",inset:null,pro:"Same pro",end:null,toast:"",busy:false}); render(); }
+
+app.addEventListener("input", e => { if (e.target.id==="txt") { S.text = e.target.value; const b = document.getElementById("check"); if (b) b.disabled = !(S.picked.size || S.text.trim()); } });
+app.addEventListener("click", async e => {
+ const t = e.target.closest("button,#dim"); if (!t) return;
+ const id = t.id;
+ if (id==="flag") { S.sheet = true; render(); }
+ else if (id==="dim") { S.sheet = false; render(); }
+ else if (t.dataset.c) { S.picked.has(t.dataset.c) ? S.picked.delete(t.dataset.c) : S.picked.add(t.dataset.c); render(); }
+ else if (id==="check" && !S.busy) { S.busy = true; render(); const r = await runCheck(); S.busy = false; S.results = r.items; S.note = r.note; S.sheet = false; S.scr = 3; render(); }
+ else if (id==="back") {
+  if (S.scr===3) { S.scr = 1; S.sheet = true; }
+  else if (S.scr===1) { if (S.sheet) { S.sheet = false; } else { reset(); return; } }
+  else if (S.scr===4) { S.scr = 1; }
+  else if (S.scr===5) { if (S.end) { S.end = null; } else { S.scr = 1; } }
+  render(); }
+ else if (id==="fine") { S.scr = 1; render(); }
+ else if (id==="send") {
+  try { await navigator.clipboard.writeText(S.note); S.toast = "Note copied. In this demo nothing is sent."; } catch(err) { S.toast = "In this demo nothing is sent."; }
+  const first = (S.results||[]).find(x => x.label==="missed"||x.label==="not_sure");
+  S.inset = first ? first.title : null; S.scr = 1; render();
+  setTimeout(() => { S.toast = ""; render(); }, 2200);
+ }
+ else if (id==="pay") { S.scr = 4; render(); const tok = S.tok = (S.tok||0) + 1; setTimeout(() => { if (S.scr===4 && S.tok===tok) { S.scr = 5; render(); } }, 1000); }
+ else if (t.dataset.p) { S.pro = t.dataset.p; render(); }
+ else if (id==="yes") { S.end = "yes"; render(); }
+ else if (id==="no") { S.end = "no"; render(); }
+ else if (id==="again") { reset(); }
+});
+render();
+}
+</script>
+</body></html>
